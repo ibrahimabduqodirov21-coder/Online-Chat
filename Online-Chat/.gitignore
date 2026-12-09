@@ -1,0 +1,4 @@
+node_modules/
+vibe.sqlite
+vibe.sqlite-shm
+vibe.sqlite-wal
