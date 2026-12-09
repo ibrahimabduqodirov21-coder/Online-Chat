@@ -10,7 +10,8 @@ import { Server as SocketServer } from "socket.io";
 const scrypt = promisify(scryptCallback);
 const root = path.dirname(fileURLToPath(import.meta.url));
 const port = Number(process.env.PORT || 3000);
-const dbPath = process.env.VIBE_DB_PATH || path.join(root, "vibe.sqlite");
+const dbDirectory = process.env.RAILWAY_VOLUME_MOUNT_PATH;
+const dbPath = process.env.VIBE_DB_PATH || path.join(dbDirectory || root, "vibe.sqlite");
 const db = new DatabaseSync(dbPath);
 const httpServer = createServer(handleRequest);
 const io = new SocketServer(httpServer, { serveClient: true });
@@ -867,7 +868,7 @@ io.on("connection", (socket) => {
   });
 });
 
-httpServer.listen(port, () => {
+httpServer.listen(port, "0.0.0.0", () => {
   console.log(`VIBE is running at http://localhost:${port}`);
 });
 

@@ -16,6 +16,18 @@ Open [http://localhost:3000](http://localhost:3000). The database starts without
 
 The SQLite database is created as `vibe.sqlite` beside the server and is ignored by Git. Set `PORT` or `VIBE_DB_PATH` to change the listener port or database location. In production, set `NODE_ENV=production` and serve the app over HTTPS so the session cookie is marked `Secure`.
 
+## Deploy the live app
+
+GitHub Pages can display the interface but cannot run the Node.js API, SQLite database, or live chat server. For working registration and login, deploy the whole app to a Node.js host such as Railway and use its service URL:
+
+1. Create a Railway project from this GitHub repository.
+2. In the service settings, set the root directory to `/Online-Chat`.
+3. Add a persistent volume to the service and mount it at `/data`. The server uses Railway's `RAILWAY_VOLUME_MOUNT_PATH` automatically, so accounts and posts persist across deployments.
+4. Set `NODE_ENV` to `production`.
+5. In **Settings → Networking → Public Networking**, generate a domain and open that URL. Railway provides `PORT`; the server binds to it and exposes `/api/health` for health checks.
+
+See Railway's guides for [monorepos](https://docs.railway.com/deployments/monorepo), [volumes](https://docs.railway.com/volumes), and [public networking](https://docs.railway.com/networking/public-networking). Check Railway's current plan and usage limits before deploying. The GitHub Pages URL remains a static preview until its root redirect is updated to the generated Railway domain.
+
 ## Connected features
 
 - Account registration, sign-in, sign-out, and profile updates. Passwords are hashed; sessions use an `HttpOnly`, `SameSite=Strict` cookie.
